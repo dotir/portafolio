@@ -2,6 +2,7 @@ import React from 'react';
 import { FaReact, FaJsSquare, FaNodeJs, FaPython, FaJava, FaVuejs, FaDocker, FaGitAlt, FaGithub } from 'react-icons/fa';
 import { RiTailwindCssFill } from "react-icons/ri";
 import { SiPostgresql, SiDjango, SiOdoo } from "react-icons/si";
+import Reveal from '../components/Reveal';
 
 const technologies = {
   frontend: [
@@ -26,16 +27,17 @@ const technologies = {
 };
 
 const TechnologyCard = ({ title, technologies }) => (
-<div className="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-lg">
-<h3 className="text-2xl font-bold text-center mb-6 text-gray-800 dark:text-gray-200">{title}</h3>
+  <div className="relative overflow-hidden bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-lg hover-lift border border-gray-100 dark:border-gray-700 h-full">
+    <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-blue-500 via-cyan-400 to-indigo-500" />
+    <h3 className="text-2xl font-bold text-center mb-6 text-gray-800 dark:text-gray-200">{title}</h3>
     <div className="grid grid-cols-2 md:grid-cols-3 gap-6 justify-items-center">
       {technologies.map((tech, index) => (
-        <div key={index} className="flex flex-col items-center">
-          {tech.icon}
-<span className="mt-2 text-lg font-semibold text-gray-800 dark:text-gray-200">{tech.name}</span>
+        <div key={index} className="tech-item flex flex-col items-center cursor-default text-center">
+          <span className="tech-icon">{tech.icon}</span>
+          <span className="mt-2 text-base font-semibold leading-snug text-gray-800 dark:text-gray-200">{tech.name}</span>
           <span className={`mt-1 px-3 py-1 rounded-full text-sm ${
             tech.level === 'Avanzado' ? 'bg-green-100 text-green-800' :
-            tech.level === 'Intermedio' ? 'bg-blue-100 text-blue-800' :
+            tech.level === 'Intermedio' ? 'bg-blue-100 text-blue-800 dark:bg-blue-900/40 dark:text-blue-200' :
             'bg-gray-100 text-gray-800'
           }`}>
             {tech.level}
@@ -49,11 +51,11 @@ const TechnologyCard = ({ title, technologies }) => (
 const Languages = () => (
   <section id="languages" className="bg-white dark:bg-gray-900 py-16">
     <div className="container mx-auto px-4">
-      <h2 className="text-4xl font-bold text-center mb-8 text-gray-800 dark:text-gray-200">Tecnologías</h2>
+      <h2 className="section-title mb-8">Tecnologías</h2>
       <div className="grid md:grid-cols-3 gap-8">
-        <TechnologyCard title="Frontend" technologies={technologies.frontend} />
-        <TechnologyCard title="Backend" technologies={technologies.backend} />
-        <TechnologyCard title="Herramientas" technologies={technologies.tools} />
+        <Reveal delay={0} className="h-full"><TechnologyCard title="Frontend" technologies={technologies.frontend} /></Reveal>
+        <Reveal delay={120} className="h-full"><TechnologyCard title="Backend" technologies={technologies.backend} /></Reveal>
+        <Reveal delay={240} className="h-full"><TechnologyCard title="Herramientas" technologies={technologies.tools} /></Reveal>
       </div>
     </div>
   </section>

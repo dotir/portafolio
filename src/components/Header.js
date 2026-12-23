@@ -5,6 +5,7 @@ import { FaBars, FaTimes, FaMoon, FaSun } from 'react-icons/fa';
 const Header = () => {
   const [navOpen, setNavOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [progress, setProgress] = useState(0);
   const [darkMode, setDarkMode] = useState(() => {
     const stored = localStorage.getItem('darkMode');
     if (stored !== null) {
@@ -16,7 +17,10 @@ const Header = () => {
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 20);
+      const total = document.documentElement.scrollHeight - window.innerHeight;
+      setProgress(total > 0 ? Math.min((window.scrollY / total) * 100, 100) : 0);
     };
+    handleScroll();
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
@@ -35,12 +39,12 @@ const Header = () => {
 
   return (
     <header className={`fixed w-full z-50 transition-all duration-300 ${
-      scrolled ? 'bg-white dark:bg-gray-800 shadow-lg' : 'bg-transparent'
+      scrolled ? 'bg-white/85 dark:bg-gray-900/85 backdrop-blur-md shadow-lg' : 'bg-transparent'
     }`}>
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
-          <Link to="/" className={`font-bold text-xl transition-colors duration-300 ${
+          <Link to="/" className={`font-bold text-xl transition-all duration-300 hover:scale-105 ${
             scrolled ? 'text-blue-600 dark:text-blue-400' : 'text-white'
           }`}>
             Irving<span className={scrolled ? 'text-gray-800 dark:text-gray-200' : 'text-blue-200'}>.dev</span>
@@ -58,7 +62,7 @@ const Header = () => {
               <a
                 key={item.name}
                 href={item.path}
-                className={`transition-colors duration-300 hover:text-blue-400 ${
+                className={`nav-link transition-colors duration-300 hover:text-blue-400 ${
                   scrolled ? 'text-gray-700 dark:text-gray-300' : 'text-white'
                 }`}
               >
@@ -109,8 +113,8 @@ const Header = () => {
         </div>
 
         {/* Mobile Navigation */}
-        <div className={`md:hidden transform transition-transform duration-300 ease-in-out ${
-          navOpen ? 'translate-y-0 opacity-100' : '-translate-y-full opacity-0'
+        <div className={`md:hidden transform transition-all duration-300 ease-in-out ${
+          navOpen ? 'translate-y-0 opacity-100 pointer-events-auto' : '-translate-y-full opacity-0 pointer-events-none'
         } absolute top-16 left-0 right-0 bg-white dark:bg-gray-800 shadow-lg`}>
           <ul className="flex flex-col p-4">
             {[
@@ -133,6 +137,9 @@ const Header = () => {
           </ul>
         </div>
       </div>
+
+      {/* Scroll progress */}
+      <div className="absolute bottom-0 left-0 h-0.5 bg-gradient-to-r from-blue-500 via-cyan-400 to-indigo-500 transition-[width] duration-150 ease-out" style={{ width: `${progress}%` }} />
     </header>
   );
 };

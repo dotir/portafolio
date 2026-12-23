@@ -1,5 +1,6 @@
 import React from 'react';
 import ProjectCard from '../components/ProjectCard';
+import Reveal from '../components/Reveal';
 
 const projects = [
     {
@@ -42,15 +43,19 @@ const projects = [
 const Projects = () => (
 <section id="projects" className="bg-gray-100 dark:bg-gray-900 py-16">
         <div className="container mx-auto px-4">
-<h2 className="text-4xl font-bold text-center mb-4 text-gray-800 dark:text-gray-200">Mis Proyectos</h2>
-<p className="text-gray-600 dark:text-gray-400 text-center mb-12 max-w-2xl mx-auto">
-                Aquí hay una selección de los proyectos en los que he trabajado. 
-                Cada uno representa diferentes desafíos y soluciones tecnológicas.
-            </p>
-            
+            <h2 className="section-title mb-4">Mis Proyectos</h2>
+            <Reveal>
+                <p className="text-gray-600 dark:text-gray-400 text-center mb-12 max-w-2xl mx-auto">
+                    Aquí hay una selección de los proyectos en los que he trabajado.
+                    Cada uno representa diferentes desafíos y soluciones tecnológicas.
+                </p>
+            </Reveal>
+
             <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-3 gap-8">
                 {projects.map((project, index) => (
-                    <ProjectCard key={index} project={project} />
+                    <Reveal key={project.title} delay={index * 120} className="h-full">
+                        <ProjectCard project={project} />
+                    </Reveal>
                 ))}
             </div>
         </div>
