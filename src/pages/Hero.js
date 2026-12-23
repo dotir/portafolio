@@ -18,7 +18,7 @@ const Hero = () => (
 <p className="text-2xl mb-8 text-gray-200 dark:text-gray-400">
           Desarrollador de Software Full Stack
 <span className="block text-blue-200 dark:text-gray-300 text-xl mt-2">
-            Experiencia en Odoo, facturación electrónica, React, Vue.js, Python y sistemas empresariales
+            Experiencia en Odoo, React, Vue.js, Python y sistemas empresariales
           </span>
         </p>
         
